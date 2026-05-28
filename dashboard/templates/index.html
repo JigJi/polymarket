@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POLYMARKET ARENA</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header>
+  <div style="display:flex;align-items:center;">
+    <div class="header-title">POLYMARKET ARENA</div>
+    <div class="tab-btns">
+      <button class="tab-btn active" data-tab="paper">PAPER</button>
+      <button class="tab-btn" data-tab="scanner">SCANNER</button>
+      <button class="tab-btn" data-tab="signals">SIGNALS</button>
+      <button class="tab-btn" data-tab="missions">MISSIONS</button>
+    </div>
+  </div>
+  <div class="header-stats">
+    <div class="header-stat">
+      <div class="label">Balance</div>
+      <div class="value" id="hdr-balance">$--</div>
+    </div>
+    <div class="header-stat">
+      <div class="label">ROI</div>
+      <div class="value" id="hdr-roi">--%</div>
+    </div>
+    <div class="header-stat">
+      <div class="label">Win Rate</div>
+      <div class="value" id="hdr-wr">--%</div>
+    </div>
+    <button class="btn-refresh" onclick="loadAllData()" title="Refresh">&#x21bb;</button>
+  </div>
+</header>
+
+<!-- ============== PAPER TAB ============== -->
+<div id="tab-paper" class="tab-content active">
+  <main>
+    <div class="kpi-row" id="kpi-row"></div>
+
+    <!-- Category Cards (grouped bets) -->
+    <div id="category-grid" class="cat-grid"></div>
+
+    <div class="main-grid">
+      <!-- Equity Chart -->
+      <div class="card full-width">
+        <div class="card-header"><h3>EQUITY CURVE</h3><span class="badge" id="equity-count"></span></div>
+        <div class="card-body"><div class="chart-wrap"><canvas id="equity-chart"></canvas></div></div>
+      </div>
+      <!-- Strategy Performance -->
+      <div class="card">
+        <div class="card-header"><h3>STRATEGY PERFORMANCE</h3></div>
+        <div class="card-body" id="strat-perf"></div>
+      </div>
+      <!-- Closed Positions (won + lost) -->
+      <div class="card">
+        <div class="card-header"><h3>CLOSED POSITIONS</h3><span class="badge" id="open-count"></span></div>
+        <div class="card-body scrollable" id="open-positions"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ============== SCANNER TAB ============== -->
+<div id="tab-scanner" class="tab-content">
+  <main>
+    <div class="card">
+      <div class="card-header"><h3>ACTIVE MARKETS</h3><span class="badge" id="market-count"></span></div>
+      <div class="card-body scrollable" id="market-table" style="max-height:700px;"></div>
+    </div>
+  </main>
+</div>
+
+<!-- ============== SIGNALS TAB ============== -->
+<div id="tab-signals" class="tab-content">
+  <main>
+    <div class="main-grid">
+      <div class="card full-width">
+        <div class="card-header"><h3>FILTER PIPELINE</h3></div>
+        <div class="card-body">
+          <div class="stats-grid" id="filter-breakdown"></div>
+        </div>
+      </div>
+      <div class="card full-width">
+        <div class="card-header"><h3>SIGNAL LOG</h3><span class="badge" id="sig-count"></span></div>
+        <div class="filter-bar">
+          <select id="sig-filter-strategy"><option value="">All Strategies</option></select>
+          <select id="sig-filter-action">
+            <option value="">All Actions</option>
+            <option value="BET_PLACED">BET_PLACED</option>
+            <option value="FILTERED">FILTERED</option>
+            <option value="NO_SIGNAL">NO_SIGNAL</option>
+          </select>
+        </div>
+        <div class="card-body scrollable" id="signal-table" style="max-height:600px;"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ============== MISSIONS TAB ============== -->
+<div id="tab-missions" class="tab-content">
+  <main>
+    <!-- Header: gamification stats -->
+    <div class="kpi-row" id="mission-meta"></div>
+
+    <div class="mission-layout">
+      <!-- Left: list of missions -->
+      <div class="card mission-list-card">
+        <div class="card-header">
+          <h3>MISSION LOG</h3>
+          <span class="badge" id="mission-count"></span>
+        </div>
+        <div class="card-body scrollable" id="mission-list"></div>
+      </div>
+
+      <!-- Right: rendered markdown of selected mission -->
+      <div class="card mission-detail-card">
+        <div class="card-header">
+          <h3 id="mission-detail-title">เลือก mission จากรายการด้านซ้าย</h3>
+        </div>
+        <div class="card-body mission-md" id="mission-detail">
+          <div class="empty-state">
+            <div class="icon">🔬</div>
+            ยังไม่มี mission ที่ทำ — ดับเบิ้ลคลิก <code>run_mission.bat</code> เพื่อให้ Claude ทำวิจัย<br>
+            หรือเลือก mission ที่ทำไว้แล้วจากรายการด้านซ้าย
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

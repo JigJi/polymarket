@@ -1,0 +1,283 @@
+{
+  "n": 91,
+  "fit_ts": "2026-05-28T15:30:33+07:00",
+  "min_cell_n": 20,
+  "level_a": {
+    "calibration_fade": {
+      "n": 70,
+      "wins": 36,
+      "wr": 0.5142857142857142
+    },
+    "volume_spike": {
+      "n": 16,
+      "wins": 14,
+      "wr": 0.875
+    },
+    "event_arb": {
+      "n": 2,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "mean_reversion": {
+      "n": 3,
+      "wins": 0,
+      "wr": 0.0
+    }
+  },
+  "level_b": {
+    "calibration_fade|1to3": {
+      "n": 49,
+      "wins": 23,
+      "wr": 0.46938775510204084
+    },
+    "calibration_fade|5to10": {
+      "n": 4,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "volume_spike|5to10": {
+      "n": 14,
+      "wins": 12,
+      "wr": 0.8571428571428571
+    },
+    "event_arb|20plus": {
+      "n": 2,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "mean_reversion|10to20": {
+      "n": 2,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "mean_reversion|20plus": {
+      "n": 1,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "calibration_fade|near0": {
+      "n": 16,
+      "wins": 12,
+      "wr": 0.75
+    },
+    "calibration_fade|3to5": {
+      "n": 1,
+      "wins": 1,
+      "wr": 1.0
+    },
+    "volume_spike|3to5": {
+      "n": 2,
+      "wins": 2,
+      "wr": 1.0
+    }
+  },
+  "level_c": {
+    "calibration_fade|1to3|unknown": {
+      "n": 26,
+      "wins": 9,
+      "wr": 0.34615384615384615
+    },
+    "calibration_fade|5to10|0to7d": {
+      "n": 2,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "calibration_fade|1to3|0to7d": {
+      "n": 22,
+      "wins": 14,
+      "wr": 0.6363636363636364
+    },
+    "calibration_fade|5to10|unknown": {
+      "n": 2,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "volume_spike|5to10|unknown": {
+      "n": 8,
+      "wins": 6,
+      "wr": 0.75
+    },
+    "event_arb|20plus|unknown": {
+      "n": 2,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "mean_reversion|10to20|unknown": {
+      "n": 2,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "mean_reversion|20plus|unknown": {
+      "n": 1,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "calibration_fade|near0|0to7d": {
+      "n": 12,
+      "wins": 8,
+      "wr": 0.6666666666666666
+    },
+    "calibration_fade|1to3|8to30d": {
+      "n": 1,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "volume_spike|5to10|0to7d": {
+      "n": 6,
+      "wins": 6,
+      "wr": 1.0
+    },
+    "calibration_fade|3to5|0to7d": {
+      "n": 1,
+      "wins": 1,
+      "wr": 1.0
+    },
+    "volume_spike|3to5|unknown": {
+      "n": 1,
+      "wins": 1,
+      "wr": 1.0
+    },
+    "calibration_fade|near0|unknown": {
+      "n": 4,
+      "wins": 4,
+      "wr": 1.0
+    },
+    "volume_spike|3to5|0to7d": {
+      "n": 1,
+      "wins": 1,
+      "wr": 1.0
+    }
+  },
+  "level_d": {
+    "calibration_fade|1to3|unknown|other": {
+      "n": 12,
+      "wins": 4,
+      "wr": 0.3333333333333333
+    },
+    "calibration_fade|5to10|0to7d|tennis": {
+      "n": 2,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "calibration_fade|1to3|0to7d|tennis": {
+      "n": 10,
+      "wins": 7,
+      "wr": 0.7
+    },
+    "calibration_fade|1to3|unknown|esports": {
+      "n": 11,
+      "wins": 5,
+      "wr": 0.45454545454545453
+    },
+    "calibration_fade|1to3|unknown|geopolitics": {
+      "n": 2,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "calibration_fade|1to3|0to7d|other": {
+      "n": 11,
+      "wins": 6,
+      "wr": 0.5454545454545454
+    },
+    "calibration_fade|5to10|unknown|crypto": {
+      "n": 2,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "calibration_fade|1to3|unknown|crypto": {
+      "n": 1,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "volume_spike|5to10|unknown|esports": {
+      "n": 7,
+      "wins": 5,
+      "wr": 0.7142857142857143
+    },
+    "event_arb|20plus|unknown|other": {
+      "n": 2,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "mean_reversion|10to20|unknown|esports": {
+      "n": 1,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "mean_reversion|20plus|unknown|esports": {
+      "n": 1,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "calibration_fade|near0|0to7d|tennis": {
+      "n": 6,
+      "wins": 3,
+      "wr": 0.5
+    },
+    "calibration_fade|near0|0to7d|other": {
+      "n": 5,
+      "wins": 4,
+      "wr": 0.8
+    },
+    "calibration_fade|1to3|8to30d|other": {
+      "n": 1,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "mean_reversion|10to20|unknown|other": {
+      "n": 1,
+      "wins": 0,
+      "wr": 0.0
+    },
+    "calibration_fade|1to3|0to7d|basketball": {
+      "n": 1,
+      "wins": 1,
+      "wr": 1.0
+    },
+    "volume_spike|5to10|0to7d|tennis": {
+      "n": 5,
+      "wins": 5,
+      "wr": 1.0
+    },
+    "volume_spike|5to10|0to7d|other": {
+      "n": 1,
+      "wins": 1,
+      "wr": 1.0
+    },
+    "calibration_fade|3to5|0to7d|tennis": {
+      "n": 1,
+      "wins": 1,
+      "wr": 1.0
+    },
+    "volume_spike|3to5|unknown|geopolitics": {
+      "n": 1,
+      "wins": 1,
+      "wr": 1.0
+    },
+    "calibration_fade|near0|unknown|esports": {
+      "n": 3,
+      "wins": 3,
+      "wr": 1.0
+    },
+    "volume_spike|3to5|0to7d|tennis": {
+      "n": 1,
+      "wins": 1,
+      "wr": 1.0
+    },
+    "volume_spike|5to10|unknown|other": {
+      "n": 1,
+      "wins": 1,
+      "wr": 1.0
+    },
+    "calibration_fade|near0|unknown|other": {
+      "n": 1,
+      "wins": 1,
+      "wr": 1.0
+    },
+    "calibration_fade|near0|0to7d|weather": {
+      "n": 1,
+      "wins": 1,
+      "wr": 1.0
+    }
+  }
+}

@@ -1,0 +1,9 @@
+httpx
+pandas
+tabulate
+flask
+apscheduler
+scikit-learn
+# Real-money execution (optional — only needed when switching from paper).
+# py-clob-client pulls in eth-account / web3 / poly_order_utils transitively.
+py-clob-client>=0.34.6

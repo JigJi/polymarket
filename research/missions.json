@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "total_xp": 200,
+    "level": 2,
+    "level_name": "Researcher",
+    "current_streak": 2,
+    "longest_streak": 2,
+    "last_mission_date": "2026-05-28",
+    "mission_count": 2
+  },
+  "missions": [
+    {
+      "mission_id": "mission_001_calibration_validation",
+      "date": "2026-05-27",
+      "type": "calibration",
+      "title": "Calibration Validation -- ตารางความน่าจะเป็นของเรา \"ถูกจริง\" ไหม?",
+      "description": "ดึง 764 resolved markets จาก Polymarket แล้วเทียบ empirical resolution rate กับ CALIBRATION_TABLE ที่ hardcode ใน calibration_fade -- พบว่าฝั่ง BUY_NO (favorites) ถูก แต่ฝั่ง BUY_YES (longshots 0.10-0.40) ผิด 6/9 bands",
+      "difficulty": "hard",
+      "xp_reward": 100,
+      "status": "completed",
+      "started_at": "2026-05-27T20:15:22+07:00",
+      "finished_at": "2026-05-27T20:15:22+07:00",
+      "result": {
+        "sample_size": 764,
+        "longshot_zone_miscalibration_pct": 0.88,
+        "favorite_zone_miscalibration_pct": -5.64,
+        "hardcoded_buyyes_bands_wrong": [
+          "[0.10,0.15)",
+          "[0.20,0.25)",
+          "[0.30,0.35)",
+          "[0.35,0.40)",
+          "[0.40,0.45)",
+          "[0.45,0.50)"
+        ],
+        "biggest_empirical_overconfidence_band": "[0.70, 0.80) (-17.1%)",
+        "paper_trade_basis": {
+          "calibration_fade_buy_yes": "0W/5L -36.75 PnL",
+          "calibration_fade_buy_no": "5W/5L +4.17 PnL",
+          "volume_spike_buy_no": "4W/0L +96.34 PnL"
+        }
+      },
+      "insight": "ตาราง calibration ถูกครึ่งเดียว -- BUY_NO favorites (0.50-0.85) validate ได้จริง bias ใหญ่กว่าตารางอ้าง แต่ BUY_YES longshots (0.10-0.40) ผิดทิศ 6 จาก 9 bands ทำให้ paper trade ฝั่ง BUY_YES 0/5 ชนะ ถ้าตัด band เหล่านี้ออกระบบจะหยุดเสียเงินจุดอ่อน",
+      "tags": [
+        "calibration",
+        "longshot-bias",
+        "overconfidence",
+        "mission_001"
+      ]
+    },
+    {
+      "mission_id": "mission_002_event_arb_audit",
+      "date": "2026-05-28",
+      "type": "strategy_audit",
+      "title": "event_arb -- arbitrage จริงหรือ longshot ปลอม?",
+      "description": "Audit 34 open trades ของ event_arb หลังพบว่าเข้า BUY_YES ที่ราคาเฉลี่ย $0.007 ทุกใบ (extreme longshot zone) -- พบว่าทั้ง 4 group มี group_sum < 0.85 ไม่ผ่านเงื่อนไข MIN_GROUP_SUM ของ strategy เอง, 77% ของ signal โดน DUPLICATE_MARKET filter ตัด, $35.72 (3.6% bankroll) ผูกอยู่ใน trade ที่มี EV ≈ 0",
+      "difficulty": "hard",
+      "xp_reward": 100,
+      "status": "completed",
+      "started_at": "2026-05-28T03:12:07+07:00",
+      "finished_at": "2026-05-28T03:12:07+07:00",
+      "result": {
+        "total_open_trades": 34,
+        "total_capital_deployed": 35.72,
+        "pct_of_bankroll": 3.6,
+        "event_groups_audited": 4,
+        "groups_passing_min_group_sum": 0,
+        "groups_partial_filled": 1,
+        "duplicate_market_filter_rate_pct": 77.2,
+        "expected_profit_realistic": -0.33,
+        "expected_profit_fantasy_if_arb_real": 2308.87,
+        "extreme_longshot_calibration_samples_below_0_02": 0,
+        "open_event_groups": [
+          {
+            "event": "Merab Dvalishvili fight",
+            "size": 2,
+            "sum": 0.0165,
+            "verdict": "BOGUS"
+          },
+          {
+            "event": "2026 FIFA World Cup",
+            "size": 33,
+            "filled": 27,
+            "sum": 0.7585,
+            "verdict": "BOGUS+PARTIAL (missing teams)"
+          },
+          {
+            "event": "Obama 2028 Dem nom",
+            "size": 3,
+            "sum": 0.0215,
+            "verdict": "BOGUS"
+          },
+          {
+            "event": "Musk tweets May 25-27",
+            "size": 2,
+            "sum": 0.001,
+            "verdict": "BOGUS"
+          }
+        ]
+      },
+      "insight": "event_arb ไม่ใช่ arbitrage จริง -- มันคือ longshot scatter ที่หลอกใส่กล่อง arb เพราะ (1) MIN_GROUP_SUM=0.85 ไม่ทำงานหรือถูก bypass, (2) scanner pull แค่ 500 markets ทำให้ event ใหญ่มี leg ขาด, (3) DUPLICATE_MARKET filter ตัดขา basket 77% → arb premise ล้มทุกครั้ง ถ้า patch (assert MIN_GROUP_SUM + require deviation < 5% + atomic-fill) จะหยุดเสีย 3.6% bankroll ต่อ scanner-day",
+      "tags": [
+        "event_arb",
+        "strategy_audit",
+        "bug_found",
+        "longshot",
+        "mission_002"
+      ]
+    }
+  ]
+}

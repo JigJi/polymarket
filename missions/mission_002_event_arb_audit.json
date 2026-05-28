@@ -1,0 +1,200 @@
+{
+  "mission_id": "mission_002_event_arb_audit",
+  "started_at": "2026-05-28T03:08:12+07:00",
+  "finished_at": "2026-05-28T03:08:49+07:00",
+  "part1_audit": {
+    "total_trades": 34,
+    "total_cost": 35.72,
+    "groups": 4,
+    "fully_filled_groups": 3,
+    "partial_filled_groups": 1,
+    "bogus_groups_below_min_sum": 4,
+    "valid_arb_groups": 0,
+    "capital_in_bogus": 35.72,
+    "capital_in_partial": 28.54,
+    "capital_in_valid_arb": 0.0,
+    "group_detail": [
+      {
+        "group_key": "event:100252",
+        "legs_filled": 2,
+        "group_size": 2,
+        "group_sum": 0.0165,
+        "deviation": 0.9835,
+        "cost_paid": 2.0475,
+        "sample_q": "Will Merab Dvalishvili fight Rob Font next?",
+        "fill_ratio": 1.0,
+        "fully_filled": true,
+        "below_min_group_sum": true,
+        "valid_arb_premise": false
+      },
+      {
+        "group_key": "event:30615",
+        "legs_filled": 27,
+        "group_size": 33,
+        "group_sum": 0.7585,
+        "deviation": 0.2415,
+        "cost_paid": 28.5442,
+        "sample_q": "Will Scotland win the 2026 FIFA World Cup?",
+        "fill_ratio": 0.818,
+        "fully_filled": false,
+        "below_min_group_sum": true,
+        "valid_arb_premise": false
+      },
+      {
+        "group_key": "event:30829",
+        "legs_filled": 3,
+        "group_size": 3,
+        "group_sum": 0.0215,
+        "deviation": 0.9785,
+        "cost_paid": 3.0866999999999996,
+        "sample_q": "Will Barack Obama win the 2028 Democratic presidential nomination?",
+        "fill_ratio": 1.0,
+        "fully_filled": true,
+        "below_min_group_sum": true,
+        "valid_arb_premise": false
+      },
+      {
+        "group_key": "event:517277",
+        "legs_filled": 2,
+        "group_size": 2,
+        "group_sum": 0.001,
+        "deviation": 0.999,
+        "cost_paid": 2.0393,
+        "sample_q": "Will Elon Musk post 90-114 tweets from May 25 to May 27, 2026?",
+        "fill_ratio": 1.0,
+        "fully_filled": true,
+        "below_min_group_sum": true,
+        "valid_arb_premise": false
+      }
+    ],
+    "signal_log": {
+      "bet_placed": 34,
+      "filtered_duplicate_market": 115,
+      "filtered_pct": 77.2
+    }
+  },
+  "part2_partial_fill_ev": {
+    "per_group_ev": [
+      {
+        "group_key": "event:100252",
+        "valid_arb_premise": false,
+        "fill_ratio": 1.0,
+        "group_sum": 0.0165,
+        "cost_paid": 2.05,
+        "ev_per_dollar_if_arb_real": 59.606,
+        "expected_payout_if_arb_real": 124.09,
+        "expected_profit_if_arb_real": 122.04,
+        "ev_if_pseudo_group": 0.0
+      },
+      {
+        "group_key": "event:30615",
+        "valid_arb_premise": false,
+        "fill_ratio": 0.818,
+        "group_sum": 0.7585,
+        "cost_paid": 28.54,
+        "ev_per_dollar_if_arb_real": 0.318,
+        "expected_payout_if_arb_real": 37.63,
+        "expected_profit_if_arb_real": 9.09,
+        "ev_if_pseudo_group": 0.0
+      },
+      {
+        "group_key": "event:30829",
+        "valid_arb_premise": false,
+        "fill_ratio": 1.0,
+        "group_sum": 0.0215,
+        "cost_paid": 3.09,
+        "ev_per_dollar_if_arb_real": 45.512,
+        "expected_payout_if_arb_real": 143.57,
+        "expected_profit_if_arb_real": 140.48,
+        "ev_if_pseudo_group": 0.0
+      },
+      {
+        "group_key": "event:517277",
+        "valid_arb_premise": false,
+        "fill_ratio": 1.0,
+        "group_sum": 0.001,
+        "cost_paid": 2.04,
+        "ev_per_dollar_if_arb_real": 999.0,
+        "expected_payout_if_arb_real": 2039.3,
+        "expected_profit_if_arb_real": 2037.26,
+        "ev_if_pseudo_group": 0.0
+      }
+    ],
+    "total_cost_deployed": 35.72,
+    "expected_profit_optimistic": 2308.87,
+    "valid_arb_cost": 0,
+    "valid_arb_expected_profit": 0,
+    "bogus_cost": 35.72,
+    "bogus_expected_profit": 0.0
+  },
+  "part3_extreme_longshot_calibration": {
+    "sample_n": 350,
+    "bins": [
+      {
+        "band": "(-0.001, 0.005]",
+        "n": 0,
+        "yes_wins": 0,
+        "avg_entry": NaN,
+        "empirical_yes_rate": NaN,
+        "implied_minus_empirical": NaN
+      },
+      {
+        "band": "(0.005, 0.01]",
+        "n": 0,
+        "yes_wins": 0,
+        "avg_entry": NaN,
+        "empirical_yes_rate": NaN,
+        "implied_minus_empirical": NaN
+      },
+      {
+        "band": "(0.01, 0.02]",
+        "n": 0,
+        "yes_wins": 0,
+        "avg_entry": NaN,
+        "empirical_yes_rate": NaN,
+        "implied_minus_empirical": NaN
+      },
+      {
+        "band": "(0.02, 0.03]",
+        "n": 0,
+        "yes_wins": 0,
+        "avg_entry": NaN,
+        "empirical_yes_rate": NaN,
+        "implied_minus_empirical": NaN
+      },
+      {
+        "band": "(0.03, 0.05]",
+        "n": 3,
+        "yes_wins": 0,
+        "avg_entry": 0.045000000000000005,
+        "empirical_yes_rate": 0.0,
+        "implied_minus_empirical": 0.045
+      },
+      {
+        "band": "(0.05, 0.1]",
+        "n": 13,
+        "yes_wins": 0,
+        "avg_entry": 0.08884615384615385,
+        "empirical_yes_rate": 0.0,
+        "implied_minus_empirical": 0.089
+      },
+      {
+        "band": "(0.1, 0.2]",
+        "n": 29,
+        "yes_wins": 4,
+        "avg_entry": 0.14344827586206896,
+        "empirical_yes_rate": 0.138,
+        "implied_minus_empirical": 0.005
+      },
+      {
+        "band": "(0.2, 1.0]",
+        "n": 305,
+        "yes_wins": 106,
+        "avg_entry": 0.4731754098360656,
+        "empirical_yes_rate": 0.348,
+        "implied_minus_empirical": 0.125
+      }
+    ],
+    "extreme_zone_n": 0
+  }
+}

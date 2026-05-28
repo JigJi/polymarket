@@ -1,0 +1,57 @@
+{
+  "_doc": "Hand-curated mapping between Polymarket and Kalshi markets for cross-venue divergence signal. Each pair must share the SAME resolution source (Fed press release, Coinbase price feed, etc.) — title alone is NOT enough. Add pairs only after verifying resolution rules match.",
+  "_format": "polymarket_id -> Polymarket market.id (string). kalshi_ticker -> exact Kalshi ticker. direction -> 'aligned' (poly YES = kalshi YES on same outcome) or 'inverted' (e.g. poly YES = kalshi NO).",
+  "_lead_lag_bias": "Per Le 2026 + SSRN 2025: 'kalshi_leads' for US-domestic events (Fed, sports, US politics); 'polymarket_leads' for crypto, geopolitics. Affects how we use divergence as signal.",
+  "pairs": [
+    {
+      "name": "fed-jun-2026-no-change",
+      "polymarket_id": "906974",
+      "kalshi_ticker": "KXFEDDECISION-26JUN-H0",
+      "direction": "aligned",
+      "category": "fed-rate",
+      "resolution_source": "Federal Reserve FOMC press release after June 2026 meeting",
+      "lead_lag_bias": "kalshi_leads",
+      "notes": "Both ask whether Fed maintains rate (i.e. no hike, no cut). Polymarket 'no change' = Kalshi H0."
+    },
+    {
+      "name": "fed-jun-2026-hike-50plus",
+      "polymarket_id": "906976",
+      "kalshi_ticker": "KXFEDDECISION-26JUN-H26",
+      "direction": "aligned",
+      "category": "fed-rate",
+      "resolution_source": "Federal Reserve FOMC press release after June 2026 meeting",
+      "lead_lag_bias": "kalshi_leads",
+      "notes": "Polymarket '50+ bps increase' = Kalshi H26 (Hike >25bps)."
+    },
+    {
+      "name": "fed-jun-2026-hike-25",
+      "polymarket_id": "906975",
+      "kalshi_ticker": "KXFEDDECISION-26JUN-H25",
+      "direction": "aligned",
+      "category": "fed-rate",
+      "resolution_source": "Federal Reserve FOMC press release after June 2026 meeting",
+      "lead_lag_bias": "kalshi_leads",
+      "notes": "Polymarket '25 bps increase' = Kalshi H25 (Hike 25bps)."
+    },
+    {
+      "name": "fed-jun-2026-cut-25",
+      "polymarket_id": "906973",
+      "kalshi_ticker": "KXFEDDECISION-26JUN-C25",
+      "direction": "aligned",
+      "category": "fed-rate",
+      "resolution_source": "Federal Reserve FOMC press release after June 2026 meeting",
+      "lead_lag_bias": "kalshi_leads",
+      "notes": "Polymarket '25 bps decrease' = Kalshi C25 (Cut 25bps)."
+    },
+    {
+      "name": "fed-jun-2026-cut-50plus",
+      "polymarket_id": "906972",
+      "kalshi_ticker": "KXFEDDECISION-26JUN-C26",
+      "direction": "aligned",
+      "category": "fed-rate",
+      "resolution_source": "Federal Reserve FOMC press release after June 2026 meeting",
+      "lead_lag_bias": "kalshi_leads",
+      "notes": "Polymarket '50+ bps decrease' = Kalshi C26 (Cut >25bps)."
+    }
+  ]
+}

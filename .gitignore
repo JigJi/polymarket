@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+venv/
+env/
+.venv/
+
+# Secrets / credentials — NEVER commit
+.env
+.env.local
+data/clob_creds.json
+*.pem
+*.key
+
+# Live trading state — keep DB private
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+
+# Logs
+logs/
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build artifacts
+build/
+dist/
+*.egg
+
+# Research outputs that are too big or change daily — keep light
+# (commit small JSON artifacts but not bulk snapshots)
+research/snapshots/*.md
+!research/snapshots/.gitkeep
